@@ -1,0 +1,18 @@
+[project]
+name = "expense-tracker"
+version = "0.1.0"
+description = "Simple FastAPI expense tracker"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+# B008: FastAPI uses `Depends()` as default arg by design
+ignore = ["B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
